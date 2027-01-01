@@ -36,6 +36,8 @@ jobs:
           find working -name "*.java" -exec sed -i 's/CompoundTag/NbtCompound/g' {} +
           # Замена для ModelPart: copyPositionAndRotation -> copyTransform
           find working -name "*.java" -exec sed -i 's/copyPositionAndRotation/copyTransform/g' {} +
+          # Замена для ClientTickEvents: добавление .client в путь импорта
+          find working -name "*.java" -exec sed -i 's/net\.fabricmc\.fabric\.api\.event\.lifecycle\.v1\.ClientTickEvents/net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents/g' {} +
 
       - name: Prepare Gradle
         working-directory: working
